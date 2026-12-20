@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>Skeyti</title><script>
+const m = location.pathname.match(/^\/(staging|beta)(\/.*)$/);
+location.replace(m ? `/${m[1]}/?go=${encodeURIComponent(m[2] + location.search)}${location.hash}` : "/");
+</script>
