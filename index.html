@@ -1,10 +1,121 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Skeyti á vefnum</title>
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeyti á vefnum</title>
 <meta name="skeyti-placeholder" content="until a released Skeyti stands here">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Skeyti"><meta property="og:title" content="Skeyti á vefnum">
-<meta property="og:description" content="Vefútgáfa Skeyti, í lokaðri prófun. Skráðu þig inn með Google til að nota hana með þínum Gmail-pósti."><meta property="og:url" content="https://app.skeyti.io/">
-<meta property="og:image" content="https://app.skeyti.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Skeyti inbox mark and the name Skeyti, beside conversation cards"><meta property="og:locale" content="is_IS"><meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Skeyti á vefnum"><meta name="twitter:description" content="Vefútgáfa Skeyti, í lokaðri prófun. Skráðu þig inn með Google til að nota hana með þínum Gmail-pósti."><meta name="twitter:image" content="https://app.skeyti.io/og-image.png">
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem}</style>
-<h1>Skeyti</h1>
-<p>The web app is not released yet. Testers: <a href="/staging/">staging</a>, <a href="/beta/">beta</a>.</p>
+<meta name="description" content="Vefútgáfa Skeyti, í lokaðri prófun. Skráðu þig inn með Google til að nota hana með þínum Gmail-pósti.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skeyti">
+<meta property="og:title" content="Skeyti á vefnum">
+<meta property="og:description" content="Vefútgáfa Skeyti, í lokaðri prófun. Skráðu þig inn með Google til að nota hana með þínum Gmail-pósti.">
+<meta property="og:url" content="https://app.skeyti.io/">
+<meta property="og:image" content="https://app.skeyti.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pósthólfsmerki Skeyti og nafnið Skeyti við hlið samtalaspjalda">
+<meta property="og:locale" content="is_IS">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skeyti á vefnum">
+<meta name="twitter:description" content="Vefútgáfa Skeyti, í lokaðri prófun. Skráðu þig inn með Google til að nota hana með þínum Gmail-pósti.">
+<meta name="twitter:image" content="https://app.skeyti.io/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<meta name="theme-color" content="#f4f6fd">
+<style>
+:root{--text:#0f1a3a;--muted:#5b6585;--accent:#1d4ed8;--bg:#fbfbfa}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--text);
+ background:radial-gradient(90% 80% at 20% 0%,#e3eafc 0%,var(--bg) 62%);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.lang{position:absolute;top:1.1rem;right:1.25rem;display:flex;gap:.25rem;z-index:2}
+.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;padding:.3rem .55rem;border-radius:8px;cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--text);font-weight:600}
+main{min-height:100vh;min-height:100dvh;max-width:1180px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;overflow:hidden}
+main>*{min-width:0}
+.mark{width:84px;height:84px;filter:drop-shadow(0 14px 20px rgba(29,78,216,.28))}
+.mark svg{width:100%;height:100%;display:block}
+h1{margin:1.4rem 0 0;font-size:clamp(3.6rem,8vw,6.4rem);line-height:1;font-weight:800;letter-spacing:-.045em}
+.pill{display:inline-block;margin-top:1.5rem;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);border-radius:99px;padding:.15rem .8rem}
+.tag{margin:1.4rem 0 0;font-size:1.5rem;font-weight:650;color:var(--accent);letter-spacing:-.01em}
+.about{margin:.7rem 0 0;font-size:1.1rem;line-height:1.55;color:var(--muted);max-width:30rem}
+.testers{margin-top:2.2rem;font-size:.95rem;color:var(--muted)}
+.testers a{display:inline-block;margin:.5rem .5rem 0 0;padding:.55rem 1.1rem;border-radius:12px;background:#fff;color:var(--text);text-decoration:none;font-weight:600;box-shadow:0 8px 20px rgba(15,26,58,.08),0 0 0 1px rgba(15,26,58,.07);transition:transform .15s,box-shadow .15s}
+.testers a:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(29,78,216,.18),0 0 0 1px rgba(29,78,216,.25)}
+.stack{position:relative;transform:rotate(-4deg);padding:1rem 0}
+.card{display:flex;align-items:center;gap:1.1rem;background:#fff;border-radius:22px;padding:1.15rem 1.4rem;margin-bottom:1.1rem;
+ box-shadow:0 26px 50px rgba(15,26,58,.15),0 0 0 1px rgba(15,26,58,.06);animation:float 7s ease-in-out infinite}
+.card:nth-child(2){margin-left:2.8rem;margin-right:-2.8rem;animation-delay:-1.8s}
+.card:nth-child(3){margin-left:.8rem;margin-right:-.8rem;animation-delay:-3.6s}
+.card:nth-child(4){margin-left:3.6rem;margin-right:-3.6rem;animation-delay:-5.2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.av{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;color:#fff}
+.t{flex:1}.b{height:.95rem;border-radius:.5rem;background:var(--text)}.b.s{height:.75rem;margin-top:.65rem;background:#c6d3f5}
+.dot{flex:none;width:.85rem;height:.85rem;border-radius:50%;background:#f59e0b}
+[lang-only]{display:none}
+html[lang="is"] [lang-only="is"],html[lang="en"] [lang-only="en"]{display:revert}
+@media(max-width:820px){
+ main{grid-template-columns:1fr;padding:4.5rem 1.4rem 3rem;gap:2.2rem;text-align:left}
+ .stack{transform:rotate(-3deg);margin:0 .4rem 0 -.2rem}
+ .card:nth-child(2){margin-left:1.6rem;margin-right:-1.6rem}.card:nth-child(4){margin-left:2rem;margin-right:-2rem}
+ .mark{width:64px;height:64px}
+}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Tungumál / Language">
+ <button type="button" data-lang="en" aria-pressed="false">EN</button>
+ <button type="button" data-lang="is" aria-pressed="true">IS</button>
+</div>
+<main>
+ <section>
+  <div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="tile" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f5f4f0"/></linearGradient>
+<linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e9edf9"/></linearGradient>
+<linearGradient id="backShade" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity="0.17"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></linearGradient>
+<linearGradient id="frontShade" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity="0.22"/><stop offset="0.4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.16"/></linearGradient>
+<path id="rear" d="M326 171 H698 Q796 171 833 263 L926 492 Q951 551 937 629 L922 686 H102 L87 629 Q73 551 98 492 L191 263 Q228 171 326 171Z"/><path id="front" d="M99 480 Q109 534 174 534 H288 Q349 534 384 577 L426 629 Q443 649 474 649 H550 Q581 649 598 629 L640 577 Q675 534 736 534 H850 Q915 534 925 480 Q956 548 941 640 L930 704 Q910 856 746 856 H278 Q114 856 94 704 L83 640 Q68 548 99 480Z"/>
+</defs>
+
+<g transform="translate(12 12) scale(.9765)">
+<use href="#rear" fill="#1d4ed8"/><use href="#rear" fill="url(#backShade)"/>
+<path d="M340 294 H684 Q743 294 760 350 L819 557 L748 718 H276 L205 557 L264 350 Q281 294 340 294Z" fill="url(#paper)"/>
+<rect x="350" y="374" width="324" height="46" rx="23" fill="#1d4ed8" opacity="0.32"/>
+<rect x="350" y="465" width="208" height="46" rx="23" fill="#1d4ed8" opacity="0.32"/>
+<use href="#front" fill="#1d4ed8"/><use href="#front" fill="url(#frontShade)"/>
+<path d="M99 480 Q109 534 174 534 H288 Q349 534 384 577 L426 629 Q443 649 474 649 H550 Q581 649 598 629 L640 577 Q675 534 736 534 H850 Q915 534 925 480" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+</g></svg></div>
+  <h1>Skeyti</h1>
+  <span class="pill" lang-only="is">Vefur</span><span class="pill" lang-only="en">Web</span>
+  <p class="tag" lang-only="is">Skeyti á vefnum.</p>
+  <p class="tag" lang-only="en">Skeyti on the web.</p>
+  <p class="about" lang-only="is">Vefútgáfan er í lokaðri prófun. Skráðu þig inn með Google og notaðu hana með þínum eigin Gmail-pósti, sem er áfram í Gmail.</p>
+  <p class="about" lang-only="en">The web version is in private beta. Sign in with Google and use it with your own Gmail; your mail stays in Gmail.</p>
+  <div class="testers">
+   <span lang-only="is">Fyrir prófara:</span><span lang-only="en">For testers:</span><br>
+   <a href="/staging/">Staging</a><a href="/beta/">Beta</a>
+  </div>
+ </section>
+ <div class="stack" aria-hidden="true">
+  <div class="card"><div class="av" style="background:#4338a1">SK</div><div class="t"><div class="b" style="width:72%"></div><div class="b s" style="width:92%"></div></div><div class="dot"></div></div>
+  <div class="card"><div class="av" style="background:#1d4ed8">HB</div><div class="t"><div class="b" style="width:54%"></div><div class="b s" style="width:84%"></div></div><div class="dot"></div></div>
+  <div class="card"><div class="av" style="background:#15803d">K</div><div class="t"><div class="b" style="width:64%"></div><div class="b s" style="width:78%"></div></div></div>
+  <div class="card"><div class="av" style="background:#b4373a">T</div><div class="t"><div class="b" style="width:46%"></div><div class="b s" style="width:88%"></div></div></div>
+ </div>
+</main>
+<script>
+(function(){
+ var buttons=document.querySelectorAll("[data-lang]");
+ function setLang(l){document.documentElement.lang=l;buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});try{localStorage.setItem("skeyti-site-lang",l)}catch(e){}}
+ var saved=null;try{saved=localStorage.getItem("skeyti-site-lang")}catch(e){}
+ setLang(saved||"is");
+ buttons.forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
+})();
+</script>
+</body>
+</html>
