@@ -70,7 +70,7 @@ html[lang="is"] [lang-only="is"],html[lang="en"] [lang-only="en"]{display:revert
 </style>
 </head>
 <body>
-<a class="back" href="https://skeyti.io/">← skeyti.io</a>
+<a class="back" data-carry href="https://skeyti.io/">← skeyti.io</a>
 <div class="lang" role="group" aria-label="Tungumál / Language">
  <button type="button" data-lang="en" aria-pressed="false">EN</button>
  <button type="button" data-lang="is" aria-pressed="true">IS</button>
@@ -100,7 +100,7 @@ html[lang="is"] [lang-only="is"],html[lang="en"] [lang-only="en"]{display:revert
   <p class="tag" lang-only="en">Skeyti on the web.</p>
   <p class="about" lang-only="is">Vefútgáfan er í lokaðri prófun. Skráðu þig inn með Google og notaðu hana með þínum eigin Gmail-pósti, sem er áfram í Gmail.</p>
   <p class="about" lang-only="en">The web version is in private beta. Sign in with Google and use it with your own Gmail; your mail stays in Gmail.</p>
-  <a class="cta" href="/beta/"><span lang-only="is">Prófa Skeyti</span><span lang-only="en">Try Skeyti</span><i aria-hidden="true">→</i></a>
+  <a class="cta" data-carry href="/beta/"><span lang-only="is">Prófa Skeyti</span><span lang-only="en">Try Skeyti</span><i aria-hidden="true">→</i></a>
  </section>
  <div class="stack" aria-hidden="true">
   <div class="card"><div class="av" style="background:#4338a1">SK</div><div class="t"><div class="b" style="width:72%"></div><div class="b s" style="width:92%"></div></div><div class="dot"></div></div>
@@ -112,9 +112,9 @@ html[lang="is"] [lang-only="is"],html[lang="en"] [lang-only="en"]{display:revert
 <script>
 (function(){
  var buttons=document.querySelectorAll("[data-lang]");
- function setLang(l){document.documentElement.lang=l;buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});try{localStorage.setItem("skeyti-site-lang",l)}catch(e){}}
+ function setLang(l){document.documentElement.lang=l;buttons.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});try{localStorage.setItem("skeyti-site-lang",l)}catch(e){}document.querySelectorAll("[data-carry]").forEach(function(a){a.href=a.href.split("?")[0]+"?lang="+l})}
  var saved=null;try{saved=localStorage.getItem("skeyti-site-lang")}catch(e){}
- setLang(saved||"is");
+ var asked=new URLSearchParams(location.search).get("lang");setLang(asked==="en"||asked==="is"?asked:saved||"is");
  buttons.forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang)})});
 })();
 </script>
